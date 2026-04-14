@@ -13,20 +13,22 @@ available_functions = types.Tool(
     ],
 )
 
+function_map = {
+    "get_file_content": get_file_content,
+    "write_file": write_file,
+    "get_files_info": get_files_info,
+    "run_python_file": run_python_file,
+}
+
 
 def call_function(function_call, verbose=False):
     if verbose:
-        print(f"Calling function: {function_call.name}({function_call.args})")
+        print(
+            f" - Calling function: {function_call.name}({function_call.args})"
+        )
 
     else:
         print(f" - Calling function: {function_call.name}")
-
-    function_map = {
-        "get_file_content": get_file_content,
-        "write_file": write_file,
-        "get_files_info": get_files_info,
-        "run_python_file": run_python_file,
-    }
 
     function_name = function_call.name or ""
 
